@@ -1,0 +1,48 @@
+[
+  {
+    "case": "Request bình thường",
+    "risk": 25,
+    "action_vi": "Cho qua",
+    "reasons": []
+  },
+  {
+    "case": "SQL Injection",
+    "risk": 100,
+    "action_vi": "Chặn và cảnh báo khẩn",
+    "reasons": [
+      "Tham số 'cantidad' chứa ký tự chưa từng thấy: [khoảng trắng] ' = [chữ cái]",
+      "Tham số 'cantidad' có 100% cụm ký tự mới",
+      "Tham số 'cantidad' dài bất thường (11 ký tự, tối đa từng thấy 2)",
+      "Mô hình phân loại: xác suất tấn công 96%; cụm ký tự đáng ngờ: '='', ''1', 'd='', '' '"
+    ]
+  },
+  {
+    "case": "XSS",
+    "risk": 100,
+    "action_vi": "Chặn và cảnh báo khẩn",
+    "reasons": [
+      "Tham số 'nombre' chứa ký tự chưa từng thấy: ( ) / [chữ số] < >",
+      "Tham số 'login' có 100% cụm ký tự mới",
+      "Tham số 'nombre' có 78% cụm ký tự mới",
+      "Mô hình phân loại: xác suất tấn công 98%; cụm ký tự đáng ngờ: 'scrip', 'cript', 'ipt>', 'ript>'"
+    ]
+  },
+  {
+    "case": "Tham số lạ (mass assignment)",
+    "risk": 100,
+    "action_vi": "Chặn và cảnh báo khẩn",
+    "reasons": [
+      "Tham số lạ 'role' trên /tienda1/publico/registro.jsp",
+      "Tham số 'login' có 100% cụm ký tự mới"
+    ]
+  },
+  {
+    "case": "Brute force (lần thử thứ 10)",
+    "risk": 85,
+    "action_vi": "Chặn tạm thời",
+    "reasons": [
+      "Tài khoản bị nhập sai 9 lần trong 15 phút (brute force)",
+      "Mô hình Isolation Forest đánh giá bất thường (điểm 72)"
+    ]
+  }
+]

@@ -1,0 +1,246 @@
+{
+  "data": {
+    "n_events": 68750,
+    "n_users": 3991,
+    "train_days": 14,
+    "test_days": 14,
+    "by_type": {
+      "none": 65027,
+      "stuffing": 1777,
+      "spraying": 1500,
+      "brute_force": 420,
+      "ato_targeted": 26
+    },
+    "source": "simulated"
+  },
+  "comparison": {
+    "APIGuard (luật + ML)": {
+      "Brute force": 1.0,
+      "Password spraying": 1.0,
+      "Credential stuffing": 0.9943725379853686,
+      "Chiếm tài khoản": 0.9615384615384616,
+      "Báo nhầm (người dùng thật)": 0.0014430457476205098
+    },
+    "Chỉ luật hành vi": {
+      "Brute force": 1.0,
+      "Password spraying": 1.0,
+      "Credential stuffing": 0.9848058525604952,
+      "Chiếm tài khoản": 0.9615384615384616,
+      "Báo nhầm (người dùng thật)": 0.00092109303039607
+    },
+    "Chỉ Isolation Forest": {
+      "Brute force": 1.0,
+      "Password spraying": 0.9993333333333333,
+      "Credential stuffing": 0.9189645469893079,
+      "Chiếm tài khoản": 0.8076923076923077,
+      "Báo nhầm (người dùng thật)": 0.0006140620202640467
+    },
+    "Rate limit theo IP": {
+      "Brute force": 0.9833333333333333,
+      "Password spraying": 0.9866666666666667,
+      "Credential stuffing": 0.0,
+      "Chiếm tài khoản": 0.0,
+      "Báo nhầm (người dùng thật)": 0.0
+    },
+    "Khóa tài khoản sau 5 lần sai": {
+      "Brute force": 0.9833333333333333,
+      "Password spraying": 0.0,
+      "Credential stuffing": 0.0,
+      "Chiếm tài khoản": 0.0,
+      "Báo nhầm (người dùng thật)": 0.0
+    }
+  },
+  "user_impact": {
+    "normal_logins": 32570,
+    "normal_challenged_or_blocked": 47,
+    "normal_challenged_per_day": 3.4,
+    "normal_action_counts": {
+      "allow": 29038,
+      "monitor": 3485,
+      "challenge": 43,
+      "block_temp": 4
+    },
+    "ato_successful_logins": 54,
+    "ato_caught": 53,
+    "accounts_locked_by_lockout_policy": 1
+  },
+  "incidents": {
+    "n_flagged": 3639,
+    "n_incidents": 17,
+    "n_true_attack_incidents": 13,
+    "by_severity": {
+      "Khẩn": 14,
+      "Trung bình": 2,
+      "Cao": 1
+    },
+    "grouping_quality": {
+      "C1-brute-force": {
+        "n_flagged_events": 300,
+        "n_incidents": 1,
+        "share_in_main_incident": 1.0,
+        "main_incident": "INC-0003",
+        "main_incident_purity": 0.997
+      },
+      "C2-spraying": {
+        "n_flagged_events": 1500,
+        "n_incidents": 1,
+        "share_in_main_incident": 1.0,
+        "main_incident": "INC-0007",
+        "main_incident_purity": 0.995
+      },
+      "C3-stuffing": {
+        "n_flagged_events": 1767,
+        "n_incidents": 1,
+        "share_in_main_incident": 1.0,
+        "main_incident": "INC-0010",
+        "main_incident_purity": 0.981
+      },
+      "C4-ato": {
+        "n_flagged_events": 25,
+        "n_incidents": 11,
+        "share_in_main_incident": 0.24,
+        "main_incident": "INC-0010",
+        "main_incident_purity": 0.003
+      }
+    },
+    "top": [
+      {
+        "incident_id": "INC-0010",
+        "start": "2026-11-22 00:01:32.342130035+07:00",
+        "end": "2026-11-24 00:05:15.403998412+07:00",
+        "duration_h": "48.1",
+        "n_events": "1802",
+        "n_ips": "630",
+        "n_target_accounts": "1447",
+        "n_success": "60",
+        "n_suspicious_success": "36",
+        "countries": "US, DE, SG",
+        "top_reason": "Thiết bị mới và quốc gia mới so với lịch sử tài khoản",
+        "predicted_type": "Credential stuffing phân tán",
+        "severity": "Khẩn",
+        "recommendation": "Bật CAPTCHA toàn trang đăng nhập; buộc đổi mật khẩu các tài khoản đăng nhập thành công; kiểm tra mật khẩu bị lộ.",
+        "max_risk": "90"
+      },
+      {
+        "incident_id": "INC-0007",
+        "start": "2026-11-19 08:43:05.436958217+07:00",
+        "end": "2026-11-20 08:21:19.648335575+07:00",
+        "duration_h": "23.6",
+        "n_events": "1507",
+        "n_ips": "11",
+        "n_target_accounts": "1501",
+        "n_success": "12",
+        "n_suspicious_success": "7",
+        "countries": "US, VN, KR",
+        "top_reason": "IP đã nhập sai vào 9 tài khoản khác nhau trong 15 phút",
+        "predicted_type": "Password spraying",
+        "severity": "Khẩn",
+        "recommendation": "Chặn tạm dải IP; yêu cầu CAPTCHA cho dải mạng hosting; rà soát chính sách mật khẩu yếu.",
+        "max_risk": "100"
+      },
+      {
+        "incident_id": "INC-0015",
+        "start": "2026-11-26 22:22:31.843183277+07:00",
+        "end": "2026-11-27 08:02:08.296237201+07:00",
+        "duration_h": "9.7",
+        "n_events": "6",
+        "n_ips": "5",
+        "n_target_accounts": "5",
+        "n_success": "5",
+        "n_suspicious_success": "3",
+        "countries": "US, VN",
+        "top_reason": "Di chuyển bất khả thi: vừa đăng nhập ở quốc gia khác cách đây dưới 3 giờ",
+        "predicted_type": "Nghi chiếm tài khoản",
+        "severity": "Khẩn",
+        "recommendation": "Thu hồi phiên đăng nhập; yêu cầu xác thực OTP; liên hệ chủ tài khoản qua kênh đã xác minh.",
+        "max_risk": "80"
+      },
+      {
+        "incident_id": "INC-0016",
+        "start": "2026-11-27 21:13:28.900802863+07:00",
+        "end": "2026-11-28 02:37:50.405397298+07:00",
+        "duration_h": "5.4",
+        "n_events": "5",
+        "n_ips": "3",
+        "n_target_accounts": "2",
+        "n_success": "3",
+        "n_suspicious_success": "3",
+        "countries": "VN, US, NL",
+        "top_reason": "Di chuyển bất khả thi: vừa đăng nhập ở quốc gia khác cách đây dưới 3 giờ",
+        "predicted_type": "Nghi chiếm tài khoản",
+        "severity": "Khẩn",
+        "recommendation": "Thu hồi phiên đăng nhập; yêu cầu xác thực OTP; liên hệ chủ tài khoản qua kênh đã xác minh.",
+        "max_risk": "85"
+      },
+      {
+        "incident_id": "INC-0001",
+        "start": "2026-11-16 03:02:27.084737732+07:00",
+        "end": "2026-11-16 07:04:38.767370490+07:00",
+        "duration_h": "4.0",
+        "n_events": "3",
+        "n_ips": "3",
+        "n_target_accounts": "3",
+        "n_success": "3",
+        "n_suspicious_success": "2",
+        "countries": "NL, US, VN",
+        "top_reason": "Thiết bị mới và quốc gia mới so với lịch sử tài khoản",
+        "predicted_type": "Nghi chiếm tài khoản",
+        "severity": "Khẩn",
+        "recommendation": "Thu hồi phiên đăng nhập; yêu cầu xác thực OTP; liên hệ chủ tài khoản qua kênh đã xác minh.",
+        "max_risk": "70"
+      },
+      {
+        "incident_id": "INC-0008",
+        "start": "2026-11-20 19:46:45.298126043+07:00",
+        "end": "2026-11-20 20:59:26.204776356+07:00",
+        "duration_h": "1.2",
+        "n_events": "3",
+        "n_ips": "2",
+        "n_target_accounts": "2",
+        "n_success": "2",
+        "n_suspicious_success": "1",
+        "countries": "DE, KR",
+        "top_reason": "Thiết bị mới và quốc gia mới so với lịch sử tài khoản",
+        "predicted_type": "Nghi chiếm tài khoản",
+        "severity": "Khẩn",
+        "recommendation": "Thu hồi phiên đăng nhập; yêu cầu xác thực OTP; liên hệ chủ tài khoản qua kênh đã xác minh.",
+        "max_risk": "70"
+      },
+      {
+        "incident_id": "INC-0005",
+        "start": "2026-11-18 15:04:32.325298159+07:00",
+        "end": "2026-11-18 15:05:12.325298159+07:00",
+        "duration_h": "0.0",
+        "n_events": "2",
+        "n_ips": "1",
+        "n_target_accounts": "1",
+        "n_success": "1",
+        "n_suspicious_success": "1",
+        "countries": "US",
+        "top_reason": "Thiết bị mới và quốc gia mới so với lịch sử tài khoản",
+        "predicted_type": "Nghi chiếm tài khoản",
+        "severity": "Khẩn",
+        "recommendation": "Thu hồi phiên đăng nhập; yêu cầu xác thực OTP; liên hệ chủ tài khoản qua kênh đã xác minh.",
+        "max_risk": "70"
+      },
+      {
+        "incident_id": "INC-0014",
+        "start": "2026-11-26 05:57:09.661057846+07:00",
+        "end": "2026-11-26 05:57:49.661057846+07:00",
+        "duration_h": "0.0",
+        "n_events": "2",
+        "n_ips": "1",
+        "n_target_accounts": "1",
+        "n_success": "1",
+        "n_suspicious_success": "1",
+        "countries": "NL",
+        "top_reason": "Thiết bị mới và quốc gia mới so với lịch sử tài khoản",
+        "predicted_type": "Nghi chiếm tài khoản",
+        "severity": "Khẩn",
+        "recommendation": "Thu hồi phiên đăng nhập; yêu cầu xác thực OTP; liên hệ chủ tài khoản qua kênh đã xác minh.",
+        "max_risk": "70"
+      }
+    ]
+  },
+  "runtime_s": 35.4
+}

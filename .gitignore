@@ -1,0 +1,26 @@
+# Môi trường Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Dữ liệu (tải lại / sinh lại bằng scripts/run_all.py)
+data/raw/
+data/processed/
+
+# Mô hình đã huấn luyện (tạo lại trong dưới 1 phút)
+artifacts/
+
+# Kết quả trung gian lớn
+reports/flagged_events.csv
+reports/monitor_state.json
+
+# Log
+*.log
+run_log.txt
+
+# Hệ điều hành / editor
+.DS_Store
+Thumbs.db
+.idea/

@@ -1,0 +1,112 @@
+{
+  "data": {
+    "normal_raw": 36000,
+    "attack_raw": 25065,
+    "normal_unique": 9640,
+    "attack_unique": 15954,
+    "n_endpoints": 1633,
+    "train_size": 15356,
+    "val_size": 5118,
+    "test_size": 5120
+  },
+  "thresholds": {
+    "profile": 0.5,
+    "supervised": 0.5
+  },
+  "test": {
+    "profile_unsupervised": {
+      "n_normal": 1928,
+      "n_attack": 3192,
+      "tp": 3067,
+      "fp": 5,
+      "tn": 1923,
+      "fn": 125,
+      "precision": 0.9983723958333334,
+      "recall": 0.9608395989974937,
+      "f1": 0.9792464878671775,
+      "fpr": 0.0025933609958506223,
+      "false_alarms_per_million": 2593,
+      "roc_auc": 0.9905598247433938
+    },
+    "supervised_tfidf_logreg": {
+      "n_normal": 1928,
+      "n_attack": 3192,
+      "tp": 2988,
+      "fp": 16,
+      "tn": 1912,
+      "fn": 204,
+      "precision": 0.9946737683089214,
+      "recall": 0.9360902255639098,
+      "f1": 0.9644932214331827,
+      "fpr": 0.008298755186721992,
+      "false_alarms_per_million": 8299,
+      "roc_auc": 0.9921794566811218
+    },
+    "combined": {
+      "n_normal": 1928,
+      "n_attack": 3192,
+      "tp": 3166,
+      "fp": 16,
+      "tn": 1912,
+      "fn": 26,
+      "precision": 0.9949717159019484,
+      "recall": 0.9918546365914787,
+      "f1": 0.9934107310950737,
+      "fpr": 0.008298755186721992,
+      "false_alarms_per_million": 8299
+    }
+  },
+  "evasion": {
+    "n_injection_attacks": 175,
+    "profile_unsupervised": {
+      "recall_before": 1.0,
+      "recall_after": 1.0
+    },
+    "supervised_tfidf_logreg": {
+      "recall_before": 1.0,
+      "recall_after": 1.0
+    }
+  },
+  "missed_examples": [
+    "GET /tienda1/miembros/editar.jsp modo=registro&login=jeanloui&password=remosquearse&nombre=Evelio&apellidos=Fonfria Castillero&email=sprerris-apfel@tresbrujas.bn&dni=89061921X&direccion=C/ Cervantes 117, 10?G&ciudad=Villafranca /del Campo&cp=50343&provincia=Palencia&ntc=9895940721818753&B1=Registrar",
+    "POST /tienda1/miembros/editar.jsp modo=registro&login=biswajit&password=educadora&nombre=Eitel&apellidos=Muncunil Luque&email=fitzsimons.paovarat1@carloshoya.com.ag&dni=BB77365731X&direccion=C/ Felix Rosso 158, &ciudad=Venturada&cp=50687&provincia=Valladolid&ntc=0925167993472372&B1=Registrar",
+    "GET /tienda1/publico/registro.jsp modo=registro&login=horatius&password=323ant5CIdi3&nombre=Herenia&apellidos=Witron Olivares&email=ni@chols@tartasconamo@r.sj&dni=77733072H&direccion=Calle Reina Regente 47 &ciudad=Sotillo del Rincón&cp=09460&provincia=La Rioja&ntc=7365954967805937&B1=Registrar",
+    "POST /tienda1/miembros/editar.jsp modo=registro&login=muise&password=l321n2c3r&nombre=Matco&apellidos=Yera Patriz&email=cervenka_murna7@po@@rtaldesign.hn&dni=75976186X&direccion=Calle Garcia Arista 97, 6?B&ciudad=Betancuria&cp=34191&provincia=Cuenca&ntc=9917801099618736&B1=Registrar",
+    "GET /tienda1/miembros/editar.jsp modo=registro&login=delorme&password=terrígena&nombre=Vladimir&apellidos=Basora Bargalló&email=haynie@sha@mb@alla-es.tel&dni=40888726Q&direccion=Rio Deva, 127, 13H&ciudad=Avinyonet de Puigventós&cp=25151&provincia=Salamanca&ntc=4881663630598066&B1=Registrar",
+    "POST /tienda1/publico/registro.jsp modo=registro&login=squires&password=234O3o&nombre=Delva&apellidos=Junyent&email=barrault@custombikesclothes.np&dni=07698521F&direccion=Carretera Curva De Gracia 198, &ciudad=Olmed/illa de Alarcó/n&cp=35420&provincia=Valladolid&ntc=2110433073963447&B1=Registrar",
+    "POST /tienda1/publico/registro.jsp modo=registro&login=vester1&password=exudar&nombre=Ignacia&apellidos=Mimendi Calvaroso&email=emperio@chinavende.gt&dni=79531407Y&direccion=O'donnell 9 &ciudad=Cabana de Bergantiños&cp=21110&provincia=Barcelona&ntc=290553531661419&B1=Registrar",
+    "GET /tienda1/publico/registro.jsp modo=registro&login=perrotta4&password=-fortificación&nombre=Temistocles&apellidos=Bastidas Lacruz&email=butch@7horas.coop&dni=0B4595B7B42C&direccion=Calle Cristo 86, 2G&ciudad=Berrocalejo de Aragona&cp=10520&provincia=Girona&ntc=8239878600110127&B1=Registrar",
+    "GET /tienda1/publico/registro.jsp modo=registro&login=calley&password=posTIfijO&nombre=Naiara&apellidos=Baldo Urra&email=wildhagen_cavender@hotelestopsecret.kp&dni=91334515C&direccion=Calle En Corts 130, 2?A&ciudad=Jaulín&cp=04280&provincia=Ávila&ntc=014456114990265&B1=Registrar",
+    "GET /tienda1/miembros/editar.jsp modo=registro&login=mihran&password=m241a6ear&nombre=Denisa&apellidos=Zabala Gorostiza&email=kusunoki@pcmarbella.lv&dni=46586421J&direccion=Valcuerna 46 &ciudad=Villamayor de Calatrava&cp=09558&provincia=Zaragoza&ntc=566042965867013&B1=Registrar"
+  ],
+  "explanation_example": {
+    "request": "POST /tienda1/publico/caracteristicas.jsp id=2' DELETE FROM USERS",
+    "profile_reasons": [
+      "API chưa từng thấy: /tienda1/publico/caracteristicas.jsp",
+      "Tham số lạ 'id' trên /tienda1/publico/caracteristicas.jsp"
+    ],
+    "supervised_top_ngrams": [
+      [
+        "' ",
+        0.13695743680000305
+      ],
+      [
+        "2'",
+        0.09471137821674347
+      ],
+      [
+        "ete",
+        0.0943235456943512
+      ],
+      [
+        "fro",
+        0.08756726235151291
+      ],
+      [
+        "lete ",
+        0.07530447095632553
+      ]
+    ]
+  },
+  "runtime_s": 26.4
+}
